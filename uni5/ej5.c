@@ -11,15 +11,13 @@ int *buscar(int *, int, int);
 int main() {
     int vec[10]={0}, *p, num;
 
-    printf("%p\n", &vec[0]);
     cargarVector(vec, 10);
     mostrar(vec, 10);
     do {
         printf("Ingrese el numero que quiera buscar:\n");
         scanf("%d", &num);
         p=buscar(&vec[0], num, 10);
-        printf("direccion: %p\n", p);
-        printf("Posicion del vector: %d\n", *p);
+        printf("Posicion del vector: %d\n", p-&vec[0]);
     }while(num>0);
 
     return 0;
@@ -49,6 +47,5 @@ int *buscar(int *dir, int valor, int ce) {
         else
             i++;
     }
-    printf("%p: %d\n", p, *p);
     return p;
 }
